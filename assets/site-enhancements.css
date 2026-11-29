@@ -6,9 +6,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8aab60!important;outline
 .hero-shortcuts{display:flex;flex-wrap:wrap;gap:12px 20px;margin:0 0 24px;font-size:12px;font-weight:500;color:var(--site-ink)}
 .hero-shortcuts a:first-child{border-bottom:1px solid #97bc62;padding-bottom:3px}
 .visitor-section{margin:0 0 40px}
-.map-standalone{max-width:320px;margin:0 auto;text-align:center}
-.visitor-globe{display:block;width:100%;height:290px;border:0;margin:6px auto 12px;color-scheme:light}
-.map-stats-link{font-size:12px;color:var(--site-ink);border-bottom:1px solid var(--site-border);padding-bottom:3px}
-.map-credit{font-size:10px;margin-top:14px;line-height:1.6;color:var(--site-muted)}
+.map-standalone{width:100%;margin:0 auto}
+.visitor-map-frame{display:block;width:100%;aspect-ratio:928/408;border:0;color-scheme:light}
 @media(max-width:767px){.hero-shortcuts{justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

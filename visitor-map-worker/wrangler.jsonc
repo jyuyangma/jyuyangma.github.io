@@ -1,0 +1,14 @@
+{
+  // Cloudflare Worker that records approximate visitor cities for the website map.
+  "name": "visitor-map",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "d1_databases": [
+    {
+      // No database_id: `wrangler deploy` creates the database on the first deploy
+      // and writes its id back into this file.
+      "binding": "DB",
+      "database_name": "visitor-map"
+    }
+  ]
+}
