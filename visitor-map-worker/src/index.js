@@ -51,6 +51,12 @@ export default {
       });
     }
 
+    if (url.pathname === '/' && request.method === 'GET') {
+      return new Response('Visitor map API for jyuyangma.github.io.\nMap data: /points\n', {
+        headers: { ...cors, 'Content-Type': 'text/plain; charset=utf-8' },
+      });
+    }
+
     const isHit = url.pathname === '/hit' && request.method === 'POST';
     const isPoints = url.pathname === '/points' && request.method === 'GET';
     if (!isHit && !isPoints) return new Response('Not found', { status: 404, headers: cors });
