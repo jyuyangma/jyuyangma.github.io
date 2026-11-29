@@ -85,9 +85,15 @@ export default {
     }
 
     const { results } = await env.DB.prepare(
-      'SELECT lat, lon, visits FROM places ORDER BY visits DESC LIMIT 3000'
+      'SELECT key, lat, lon, country, visits FROM places ORDER BY visits DESC LIMIT 3000'
     ).all();
 
-    return Response.json({ you, places: results }, { headers: { ...cors, 'Cache-Control': 'no-store' } });
+    // The key is "country|region|city"; its last part names the place on the map's captions.
+    const places = results.map((r) => {
+      const parts = r.key.split('|');
+      return { lat: r.lat, lon: r.lon, visits: r.visits, city: parts.length > 1 ? parts[parts.length - 1] : null, country: r.country };
+    });
+
+    return Response.json({ you, places }, { headers: { ...cors, 'Cache-Control': 'no-store' } });
   },
 };
